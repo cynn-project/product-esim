@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-gray-50 font-sans text-gray-800;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply min-h-screen w-full bg-white relative overflow-x-hidden;
+  }
+
+  .btn-primary {
+    @apply w-full bg-primary hover:bg-primary-dark text-white font-semibold py-4 rounded-2xl
+           transition-all duration-200 active:scale-95 shadow-md hover:shadow-lg font-display
+           tracking-wide text-base;
+  }
+
+  .btn-outline {
+    @apply w-full border-2 border-primary text-primary font-semibold py-4 rounded-2xl
+           transition-all duration-200 active:scale-95 hover:bg-primary/5 font-display
+           tracking-wide text-base;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-card overflow-hidden transition-all duration-200 hover:shadow-card-hover;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+
+  .badge-instant {
+    @apply badge bg-amber-50 text-amber-600;
+  }
+
+  .badge-topupable {
+    @apply badge bg-blue-50 text-blue-600;
+  }
+
+  .input-field {
+    @apply w-full border border-gray-200 rounded-xl px-4 py-3.5 text-sm text-gray-700
+           focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary
+           transition-all duration-200 placeholder-gray-400 font-sans;
+  }
+
+  .section-label {
+    @apply text-xs font-bold text-gray-400 uppercase tracking-widest mb-3;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-200 rounded-full;
+}
+
+/* Sheet animation */
+.sheet-enter {
+  animation: sheetIn 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes sheetIn {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.overlay-enter {
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
